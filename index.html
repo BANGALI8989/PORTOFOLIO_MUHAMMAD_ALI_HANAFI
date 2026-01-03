@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Ali Hanafi - Profesional Administrasi Pita Cukai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a6dbf;
+            --secondary-color: #0d4d8c;
+            --dark-color: #0c1c2c;
+            --light-color: #f5f7fa;
+            --accent-color: #ff6b35;
+            --whatsapp-color: #25D366;
+            --text-color: #333;
+            --light-text: #f0f0f0;
+            --gray-color: #6c757d;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            background-color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(12, 28, 44, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        header.scrolled {
+            padding: 15px 50px;
+            background-color: rgba(12, 28, 44, 0.95);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            color: var(--light-text);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-text {
+            position: absolute;
+            right: 70px;
+            background-color: var(--whatsapp-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .whatsapp-float:hover .whatsapp-text {
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(to bottom, rgba(12, 28, 44, 0.8) 0%, rgba(12, 28, 44, 0.9) 100%), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2011&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--light-text);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #e0e0e0;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            max-width: 700px;
+            line-height: 1.8;
+            color: #d0d0d0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #e05a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-color);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1da851;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        /* Main Content Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--light-text);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: #152435;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .profile-img-container {
+            flex: 0 0 300px;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            object-position: center;
+            border: 3px solid var(--accent-color);
+        }
+
+        .photo-instruction {
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 107, 53, 0.9);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .photo-instruction i {
+            margin-right: 5px;
+        }
+
+        .about-text {
+            flex: 1;
+            color: var(--light-text);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            color: var(--accent-color);
+            width: 20px;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background-color: var(--dark-color);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background-color: #1a2d44;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-category h3 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .skill-list i {
+            color: var(--accent-color);
+        }
+
+        /* Experience Section */
+        .experience-section {
+            background-color: #152435;
+        }
+
+        /* Timeline/Netflix-style carousel for experience */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-title {
+            font-size: 1.5rem;
+            color: var(--light-text);
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .experience-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 25px;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-color) transparent;
+        }
+
+        .experience-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .experience-carousel::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .experience-carousel::-webkit-scrollbar-thumb {
+            background-color: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        .experience-item {
+            flex: 0 0 320px;
+            background-color: #1a2d44;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .experience-year {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .experience-content {
+            padding: 25px;
+        }
+
+        .experience-content h3 {
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .experience-content h4 {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .experience-content p {
+            color: var(--light-text);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Education Section */
+        .education-section {
+            background-color: var(--dark-color);
+        }
+
+        .education-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #1a2d44;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: var(--light-text);
+        }
+
+        .education-card h3 {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .education-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #d0d0d0;
+        }
+
+        .education-period {
+            display: inline-block;
+            background-color: rgba(255, 107, 53, 0.2);
+            color: var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .education-card p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Contact CTA Section */
+        .contact-cta {
+            background-color: #152435;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .contact-cta h2 {
+            color: var(--light-text);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-cta p {
+            color: #d0d0d0;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a1724;
+            padding: 60px 0 30px;
+            color: var(--light-text);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--light-text);
+            text-decoration: none;
+        }
+
+        .footer-logo span {
+            color: var(--accent-color);
+        }
+
+        .footer-contact {
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light-text);
+            font-size: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .social-link.whatsapp:hover {
+            background-color: var(--whatsapp-color);
+        }
+
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+
+        /* Photo Upload Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: #1a2d44;
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            color: var(--light-text);
+        }
+
+        .modal h3 {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            font-size: 16px;
+        }
+
+        .upload-btn:hover {
+            background-color: #e05a2b;
+        }
+
+        .close-modal {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .close-modal:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .upload-instruction {
+            background-color: rgba(255, 107, 53, 0.1);
+            border: 1px dashed var(--accent-color);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-img-container {
+                flex: 0 0 250px;
+                width: 250px;
+                margin: 0 auto;
+            }
+
+            .profile-img {
+                height: 350px;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                height: 80vh;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+
+            .whatsapp-text {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .experience-item {
+                flex: 0 0 280px;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .education-card {
+                padding: 25px;
+            }
+
+            .modal {
+                padding: 25px;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .contact-cta h2 {
+                font-size: 1.8rem;
+            }
+
+            .contact-cta p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <a href="#" class="logo">MUHAMMAD ALI HANAFI<span></span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#about">Profil</a></li>
+            <li><a href="#skills">Keahlian</a></li>
+            <li><a href="#experience">Pengalaman</a></li>
+            <li><a href="#education">Pendidikan</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </header>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6282132353956?text=Halo%20Muhammad%20Ali%20Hanafi,%20saya%20tertarik%20dengan%20profil%20Anda%20sebagai%20Profesional%20Administrasi%20Pita%20Cukai.%20Bisakah%20kita%20berbicara%20lebih%20lanjut?" 
+       target="_blank" 
+       class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-text">Hubungi via WhatsApp</span>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1 class="hero-title">MUHAMMAD ALI HANAFI</h1>
+            <h2 class="hero-subtitle">Profesional Administrasi Pita Cukai</h2>
+            <p class="hero-description">
+                Berpengalaman lebih dari 5 tahun dalam bidang administrasi, quality control, dan operasional dengan keahlian khusus dalam pengelolaan Administrasi Pita Cukai serta komunikasi dengan instansi terkait.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/6282132353956?text=Halo%20Muhammad%20Ali%20Hanafi,%20saya%20tertarik%20dengan%20profil%20Anda%20sebagai%20Profesional%20Administrasi%20Pita%20Cukai.%20Bisakah%20kita%20berbicara%20lebih%20lanjut?" 
+                   target="_blank" 
+                   class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Sekarang
+                </a>
+                <a href="#experience" class="btn btn-secondary">
+                    <i class="fas fa-briefcase"></i> Lihat Pengalaman
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">Profil Profesional</h2>
+            <div class="about-content">
+                <div class="profile-img-container">
+                    <img id="profilePhoto" src="images/ali.jpg"class="profile-img">
+                    
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Tentang Saya</h3>
+                    <p>
+                        Saya adalah seorang profesional dengan pengalaman lebih dari 5 tahun di bidang administrasi, quality control, dan operasional. Saat ini saya fokus pada pengelolaan Administrasi Pita Cukai dengan penguasaan prosedur dan peraturan terkait.
+                    </p>
+                    <p>
+                        Saya memiliki kemampuan analisis informasi teknis yang kompleks, berorientasi pada detail, dan kemampuan pemecahan masalah yang tinggi. Saya juga mudah membangun relasi dengan berbagai pihak, termasuk instansi pemerintah terkait Pita Cukai.
+                    </p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +62 821-3235-3956</p>
+                        <p><i class="fas fa-envelope"></i> M.alihanafi89@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Muneng RT 008 RW 003, Pilangkenceng, Madiun, Jawa Timur</p>
+                    </div>
+                    <a href="https://wa.me/6282132353956?text=Halo%20Muhammad%20Ali%20Hanafi,%20saya%20membaca%20profil%20Anda%20dan%20ingin%20berdiskusi%20lebih%20lanjut%20tentang%20layanan%20Administrasi%20Pita%20Cukai." 
+                       target="_blank" 
+                       class="btn btn-whatsapp" style="margin-top: 20px;">
+                        <i class="fab fa-whatsapp"></i> Konsultasi via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills-section" id="skills">
+        <div class="container">
+            <h2 class="section-title">Keahlian Profesional</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-file-contract"></i> Administrasi Pita Cukai</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check"></i> Administrasi Pita Cukai</li>
+                        <li><i class="fas fa-check"></i> Pembelian Pita Cukai</li>
+                        <li><i class="fas fa-check"></i> Pemesanan Pita Cukai</li>
+                        <li><i class="fas fa-check"></i> Pengelolaan Dokumen Cukai</li>
+                        <li><i class="fas fa-check"></i> Komunikasi dengan Instansi Cukai</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-desktop"></i> Teknologi & Administrasi</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check"></i> Microsoft Office</li>
+                        <li><i class="fas fa-check"></i> Filling Dokumen</li>
+                        <li><i class="fas fa-check"></i> Manajemen Dokumen</li>
+                        <li><i class="fas fa-check"></i> Administrasi Perkantoran</li>
+                        
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-user-cog"></i> Keahlian Lainnya</h3>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check"></i> Analisis Informasi Teknis</li>
+                        <li><i class="fas fa-check"></i> Berorientasi pada Detail</li>
+                        <li><i class="fas fa-check"></i> Pemecahan Masalah</li>
+                        <li><i class="fas fa-check"></i> Membangun Relasi</li>
+                        <li><i class="fas fa-check"></i> Manajemen Operasional</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section experience-section" id="experience">
+        <div class="container">
+            <h2 class="section-title">Pengalaman Kerja</h2>
+            
+            <div class="carousel-container">
+                <h3 class="carousel-title">Perjalanan Karir Saya</h3>
+                <div class="experience-carousel" id="experienceCarousel">
+                    <!-- Experience Item 1 -->
+                    <div class="experience-item">
+                        <div class="experience-year">2024 - Sekarang</div>
+                        <div class="experience-content">
+                            <h3>Manager Operasional & Administrasi Cukai</h3>
+                            <h4>PR Jagad Kelir</h4>
+                            <p>Bertanggung jawab atas operasional perusahaan dan administrasi cukai, termasuk pengelolaan dokumen dan komunikasi dengan instansi terkait.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Item 2 -->
+                    <div class="experience-item">
+                        <div class="experience-year">2024</div>
+                        <div class="experience-content">
+                            <h3>Staff HRD</h3>
+                            <h4>PT WEN (Subcon Smelter Gresik)</h4>
+                            <p>Menangani administrasi sumber daya manusia dan berkontribusi dalam pengembangan sistem HRD perusahaan.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Item 3 -->
+                    <div class="experience-item">
+                        <div class="experience-year">2023</div>
+                        <div class="experience-content">
+                            <h3>Manager Operasional</h3>
+                            <h4>PT Gendhis (Purwokerto)</h4>
+                            <p>Mengelola operasional perusahaan untuk memastikan efisiensi dan produktivitas maksimal.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Item 4 -->
+                    <div class="experience-item">
+                        <div class="experience-year">2019-2022</div>
+                        <div class="experience-content">
+                            <h3>Staff Ekspor-Import / Manager Operasional</h3>
+                            <h4>PT Mikalindo Bakti Cemerlang / PT Mitra Bakti Cemerlang</h4>
+                            <p>Menangani administrasi ekspor-impor dan bertanggung jawab atas manajemen operasional perusahaan.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Item 5 -->
+                    <div class="experience-item">
+                        <div class="experience-year">2015-2018</div>
+                        <div class="experience-content">
+                            <h3>Quality Control (QC)</h3>
+                            <h4>PT Batara Elok Sejahtera</h4>
+                            <p>Memastikan kualitas produk sesuai standar melalui pengawasan dan kontrol ketat di setiap tahap produksi.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Item 6 -->
+                    <div class="experience-item">
+                        <div class="experience-year">2011-2015</div>
+                        <div class="experience-content">
+                            <h3>Quality Control (QC)</h3>
+                            <h4>PT Indal Steel Pipe</h4>
+                            <p>Bertanggung jawab atas kontrol kualitas produk pipa baja untuk memenuhi standar nasional dan internasional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://wa.me/6282132353956?text=Saya%20sudah%20melihat%20pengalaman%20kerja%20Anda%20dan%20ingin%20bertanya%20lebih%20lanjut%20tentang%20pengalaman%20Anda%20di%20bidang%20Administrasi%20Pita%20Cukai." 
+                   target="_blank" 
+                   class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Tanya tentang Pengalaman Saya
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section education-section" id="education">
+        <div class="container">
+            <h2 class="section-title">Pendidikan</h2>
+            <div class="education-card">
+                <span class="education-period">2005 - 2008</span>
+                <h3>SMA Negeri 1 Sidayu</h3>
+                <h4>Jurusan Ilmu Pengetahuan Sosial (IPS)</h4>
+                <p>Menempuh pendidikan menengah atas dengan fokus pada ilmu sosial yang membentuk dasar kemampuan analisis dan komunikasi yang kuat. Pengalaman selama masa sekolah membangun fondasi untuk pengembangan karir di bidang administrasi dan operasional.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="contact-cta">
+        <div class="container">
+            <h2>Siap Bekerja Sama?</h2>
+            <p>Hubungi saya untuk konsultasi tentang Administrasi Pita Cukai, manajemen operasional, atau peluang kerja sama lainnya. Saya siap membantu Anda dengan solusi yang profesional dan efisien.</p>
+            <div class="contact-buttons">
+                <a href="https://wa.me/6282132353956?text=Halo%20Muhammad%20Ali%20Hanafi,%20saya%20ingin%20berkonsultasi%20tentang%20layanan%20Administrasi%20Pita%20Cukai%20yang%20Anda%20tawarkan." 
+                   target="_blank" 
+                   class="btn btn-whatsapp" style="font-size: 18px; padding: 16px 40px;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Sekarang
+                </a>
+                <a href="tel:+6282132353956" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">
+                    <i class="fas fa-phone"></i> Telepon Langsung
+                </a>
+                <a href="mailto:M.alihanafi89@gmail.com?subject=Konsultasi%20Administrasi%20Pita%20Cukai&body=Halo%20Muhammad%20Ali%20Hanafi,%0A%0ASaya%20tertarik%20untuk%20berkonsultasi%20tentang%20layanan%20Administrasi%20Pita%20Cukai.%0ABisakah%20kita%20mengatur%20jadwal%20pertemuan?" 
+                   class="btn btn-secondary" style="font-size: 18px; padding: 16px 40px;">
+                    <i class="fas fa-envelope"></i> Kirim Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">MUHAMMAD ALI HANAFI<span></span></a>
+                
+                <div class="footer-contact">
+                    <p><i class="fas fa-phone"></i> +62 821-3235-3956</p>
+                    <p><i class="fas fa-envelope"></i> M.alihanafi89@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Muneng RT 008 RW 003, Pilangkenceng, Madiun, Jawa Timur</p>
+                </div>
+                
+                <div class="social-links">
+                    <a href="mailto:M.alihanafi89@gmail.com?subject=Konsultasi%20Administrasi%20Pita%20Cukai" class="social-link">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+6282132353956" class="social-link">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                    <a href="https://wa.me/6282132353956?text=Halo%20Muhammad%20Ali%20Hanafi,%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berkonsultasi." 
+                       target="_blank" 
+                       class="social-link whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+                
+                <p class="copyright">
+                    &copy; 2026 Muhammad Ali Hanafi. Semua Hak Dilindungi. | Profesional Administrasi Pita Cukai
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Photo Upload Modal -->
+    <div class="modal-overlay" id="photoModal">
+        <div class="modal">
+            <h3>Ganti Foto Profil</h3>
+            <p>Unggah foto profesional Anda untuk ditampilkan di portofolio.</p>
+            
+            <div class="upload-instruction">
+                <i class="fas fa-info-circle"></i> Rekomendasi: Gunakan foto dengan latar belakang netral, berpakaian formal, dan menghadap ke kamera.
+            </div>
+            
+            <input type="file" id="fileInput" accept="image/*">
+            
+            <div class="modal-actions">
+                <label for="fileInput" class="upload-btn">
+                    <i class="fas fa-upload"></i> Pilih Foto
+                </label>
+                <button class="upload-btn close-modal" id="closeModal">
+                    <i class="fas fa-times"></i> Tutup
+                </button>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 14px; color: #aaa; text-align: center;">
+                Setelah memilih foto, foto akan langsung ditampilkan di halaman.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Experience carousel scroll with mouse drag
+        const experienceCarousel = document.getElementById('experienceCarousel');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        experienceCarousel.addEventListener('mousedown', (e) => {
+            isDown = true;
+            experienceCarousel.classList.add('active');
+            startX = e.pageX - experienceCarousel.offsetLeft;
+            scrollLeft = experienceCarousel.scrollLeft;
+        });
+
+        experienceCarousel.addEventListener('mouseleave', () => {
+            isDown = false;
+            experienceCarousel.classList.remove('active');
+        });
+
+        experienceCarousel.addEventListener('mouseup', () => {
+            isDown = false;
+            experienceCarousel.classList.remove('active');
+        });
+
+        experienceCarousel.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - experienceCarousel.offsetLeft;
+            const walk = (x - startX) * 2;
+            experienceCarousel.scrollLeft = scrollLeft - walk;
+        });
+
+        // Experience item click handler
+        document.querySelectorAll('.experience-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const position = this.querySelector('h3').textContent;
+                const company = this.querySelector('h4').textContent;
+                
+                // Create a custom WhatsApp message for this experience
+                const whatsappMessage = `Halo Muhammad Ali Hanafi, saya tertarik dengan pengalaman Anda sebagai ${position} di ${company}. Bisakah kita berbicara lebih lanjut tentang pengalaman ini?`;
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                const whatsappURL = `https://wa.me/6282132353956?text=${encodedMessage}`;
+                
+                // Show option to contact via WhatsApp about this experience
+                if (confirm(`Detail Posisi: ${position}\nPerusahaan: ${company}\n\nApakah Anda ingin menghubungi via WhatsApp untuk bertanya tentang pengalaman ini?`)) {
+                    window.open(whatsappURL, '_blank');
+                }
+            });
+        });
+
+        // Photo upload functionality
+        const profilePhoto = document.getElementById('profilePhoto');
+        const photoModal = document.getElementById('photoModal');
+        const fileInput = document.getElementById('fileInput');
+        const closeModalBtn = document.getElementById('closeModal');
+
+        // Open modal when clicking on profile photo
+        profilePhoto.addEventListener('click', function() {
+            photoModal.classList.add('active');
+        });
+
+        // Close modal when clicking on close button
+        closeModalBtn.addEventListener('click', function() {
+            photoModal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside the modal
+        photoModal.addEventListener('click', function(e) {
+            if (e.target === photoModal) {
+                photoModal.classList.remove('active');
+            }
+        });
+
+        // Handle file selection
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                
+                reader.onload = function(event) {
+                    // Update profile photo
+                    profilePhoto.src = event.target.result;
+                    
+                    // Also update the photo in localStorage so it persists on page refresh
+                    localStorage.setItem('profilePhoto', event.target.result);
+                    
+                    // Close the modal
+                    photoModal.classList.remove('active');
+                    
+                    // Show success message
+                    alert('Foto profil berhasil diperbarui!');
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Check if there's a saved photo in localStorage on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedPhoto = localStorage.getItem('profilePhoto');
+            if (savedPhoto) {
+                profilePhoto.src = savedPhoto;
+            }
+        });
+
+        // Initialize animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.skill-category, .experience-item, .education-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+
+        // WhatsApp click tracking
+        document.querySelectorAll('a[href*="whatsapp"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('WhatsApp link clicked: ', this.href);
+                // Here you could add analytics tracking
+            });
+        });
+    </script>
+</body>
+</html>
